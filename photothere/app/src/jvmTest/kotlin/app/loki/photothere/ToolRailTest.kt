@@ -1,6 +1,6 @@
 package app.loki.photothere
 
-import app.loki.kit.EngineClient
+import com.appthere.loki.kit.EngineClient
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
