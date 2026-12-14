@@ -23,7 +23,8 @@ class AdjustDialogsTest {
         for (spec in ADJUST_SPECS.values) {
             val doc = params[spec.command] ?: error("${spec.command} is not an engine command")
             for (s in spec.sliders) {
-                val m = Regex("\"${s.key}\":(-?[\\d.]+)\\.\\.(-?[\\d.]+)=(-?[\\d.]+)").find(doc) ?: error("${spec.command}: no '${s.key}' range in $doc")
+                // A second range after `|` is for a mode the dialog doesn't offer (Hue/Saturation's Colorize takes 0..360).
+                val m = Regex("\"${s.key}\":(-?[\\d.]+)\\.\\.(-?[\\d.]+)(?:\\|-?[\\d.]+\\.\\.-?[\\d.]+)?=(-?[\\d.]+)").find(doc) ?: error("${spec.command}: no '${s.key}' range in $doc")
                 val (lo, hi, def) = m.destructured
                 assertEquals(lo.toDouble(), s.min, "${s.key} min"); assertEquals(hi.toDouble(), s.max, "${s.key} max"); assertEquals(def.toDouble(), s.default, "${s.key} default")
             }
