@@ -54,7 +54,9 @@ fn the_picked_colour_and_brush_size_paint_the_next_stroke() {
     exec(s, "tools.setBrush", serde_json::json!({"opacity": 1.0}));
     let b = exec(s, "brush.get", serde_json::json!({}));
     assert_eq!((b["size"].as_f64(), b["hardness"].as_f64()), (Some(40.0), Some(1.0)), "{b}");
-    exec(s, "paint.stroke", serde_json::json!({"points": [[60, 60, 1, 0, 0, 0, 0], [160, 60, 1, 0, 0, 0, 50]]}));
+    // The test is about colour and size, not smoothing: upstream's stroke smoothing (on by default,
+    // and rounding corners even at 0%) holds a two-sample timed stroke back near its start.
+    exec(s, "paint.stroke", serde_json::json!({"points": [[60, 60, 1, 0, 0, 0, 0], [160, 60, 1, 0, 0, 0, 50]], "smoothing": false}));
     let on = pixel(s, 110.0, 60.0);
     assert!(on[0] > 0.9 && on[1] < 0.1 && on[2] < 0.1, "the stroke's middle is not red: {on:?}");
     // 40 px wide: 15 px off the line is paint, 30 px off is not.
