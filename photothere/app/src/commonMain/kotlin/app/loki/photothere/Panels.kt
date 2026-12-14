@@ -32,8 +32,8 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import app.loki.kit.ToggleChip
-import app.loki.kit.isTouchPlatform
+import com.appthere.loki.kit.ToggleChip
+import com.appthere.loki.kit.isTouchPlatform
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
