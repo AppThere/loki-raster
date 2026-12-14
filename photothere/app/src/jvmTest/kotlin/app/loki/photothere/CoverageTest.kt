@@ -1,11 +1,11 @@
 package app.loki.photothere
 
-import app.loki.kit.buildParams
-import app.loki.kit.coverageProblems
-import app.loki.kit.parseCommands
-import app.loki.kit.parseParamForm
-import app.loki.kit.parseRibbon
-import app.loki.kit.runShotScript
+import com.appthere.loki.kit.buildParams
+import com.appthere.loki.kit.coverageProblems
+import com.appthere.loki.kit.parseCommands
+import com.appthere.loki.kit.parseParamForm
+import com.appthere.loki.kit.parseRibbon
+import com.appthere.loki.kit.runShotScript
 import kotlinx.serialization.json.Json
 import java.io.File
 import kotlin.test.Test
@@ -23,7 +23,7 @@ class CoverageTest {
             ICON_COMMANDS + listOf(UNDO_COMMAND, REDO_COMMAND).filter { it.isNotEmpty() } +
             PANEL_COMMANDS + STATE_COMMANDS
         // Lower maxGaps as gestures are built; it may never rise.
-        val problems = coverageProblems(raw, PROFILE, parseRibbon(raw, PROFILE), { _, _ -> false }, named, emptySet(), maxGaps = 45)
+        val problems = coverageProblems(raw, PROFILE, parseRibbon(raw, PROFILE), { _, _ -> false }, named, emptySet(), maxGaps = 18)
             // Until an engine params doc is fixed, list here the ids whose form has no fields.
             .filterNot { line -> KNOWN_BARE_FORMS.any { line.startsWith("$it needs input") } }
         assertEquals(emptyList(), problems, problems.joinToString("\n"))

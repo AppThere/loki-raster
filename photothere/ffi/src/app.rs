@@ -129,7 +129,7 @@ fn transform_frame(inner: &mut Inner) -> Value {
     let Some(d) = inner.h.session.active_index().and_then(|i| docs.get(i)) else { return none };
     let mut frame: Option<photocraft_geom::Rect> = None;
     for id in d.selected_layers() {
-        let Some(layer) = d.doc.layer(id) else { continue };
+        let Some(layer) = d.doc.layer(*id) else { continue };
         let r = frame_of(&d.doc, layer);
         if r.is_empty() {
             continue;
